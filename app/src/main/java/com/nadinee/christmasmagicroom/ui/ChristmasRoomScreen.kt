@@ -3,6 +3,9 @@ package com.nadinee.christmasmagicroom.ui
 import android.content.res.Configuration
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -27,12 +30,15 @@ import com.nadinee.christmasmagicroom.model.ScenePresets
 import com.nadinee.christmasmagicroom.ui.components.RoomArtworkLayer
 import com.nadinee.christmasmagicroom.ui.components.RoomControlsOverlay
 import com.nadinee.christmasmagicroom.ui.components.SceneEffectsLayer
+import com.nadinee.christmasmagicroom.ui.components.SplashOverlay
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
 private const val AWAKENING_DURATION_MS = 5200f
+private const val SPLASH_DURATION_MS = 2350L
 
 @Composable
 fun ChristmasRoomScreen() {
@@ -54,10 +60,18 @@ fun ChristmasRoomScreen() {
     val activeGroup by musicEngine.activeGroup.collectAsState()
     val beatIntensity by musicEngine.beatIntensity.collectAsState()
 
+    var showSplash by remember { mutableStateOf(true) }
+    var awakeningStarted by remember { mutableStateOf(false) }
     var lightingMode by remember { mutableStateOf(LightingMode.EVENING) }
     var awakeningCycle by remember { mutableIntStateOf(0) }
     var illumination by remember { mutableFloatStateOf(0f) }
     var customPhotoVersion by remember { mutableIntStateOf(0) }
+
+    LaunchedEffect(Unit) {
+        delay(SPLASH_DURATION_MS)
+        showSplash = false
+        awakeningStarted = true
+    }
 
     val photoPicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
@@ -79,8 +93,12 @@ fun ChristmasRoomScreen() {
         }
     }
 
-    // Gradual dark-to-light room illumination on start & replay
-    LaunchedEffect(awakeningCycle) {
+    // Gradual dark-to-light room illumination after splash finishes & when replayed
+    LaunchedEffect(awakeningStarted, awakeningCycle) {
+        if (!awakeningStarted) {
+            illumination = 0f
+            return@LaunchedEffect
+        }
         illumination = 0f
         val startNanos = withFrameNanos { it }
         while (true) {
@@ -132,7 +150,10 @@ fun ChristmasRoomScreen() {
                     LightingMode.EVENING
                 }
             },
-            onReplayAwakening = { awakeningCycle++ },
+            onReplayAwakening = {
+                awakeningStarted = true
+                awakeningCycle++
+            },
             onTogglePlay = { musicEngine.togglePlay() },
             onToggleMute = { musicEngine.toggleMute() },
             onCycleMusicMode = { musicEngine.cycleMusicMode() },
@@ -141,5 +162,18 @@ fun ChristmasRoomScreen() {
             onPickPhoto = { photoPicker.launch("image/*") },
             onPetMosya = { musicEngine.playPurrChime() }
         )
+
+        AnimatedVisibility(
+            visible = showSplash,
+            exit = fadeOut(animationSpec = tween(650))
+        ) {
+            SplashOverlay(
+                isLandscape = isLandscape,
+                onDismiss = {
+                    showSplash = false
+                    awakeningStarted = true
+                }
+            )
+        }
     }
 }

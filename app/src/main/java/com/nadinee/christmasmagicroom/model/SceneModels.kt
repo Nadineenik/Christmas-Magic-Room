@@ -78,52 +78,51 @@ data class SceneLayoutConfig(
 object ScenePresets {
     val PortraitConfig = SceneLayoutConfig(
         drawableName = "christmas_room_mosya_mobile",
-        imageUrl = "https://lh3.googleusercontent.com/aida/ALJJyrC5KL-k088NGAEB81k2cR4rQW3RuHBFLlDMsNyr-NQO5YzTcln9QnHQk_KAHvIv8IBIw2cQuQxoUBe_lIMF0_vkgeheHZtgku9PkGNvEYQ4fK1JMiytgOrkm2YBSVtToAuG2-7bbWv0otXiWUG4vac6l1abzD4bpSGjQGbE-CyVTr8a8zqODZEVzbJAQGyZkzQq4yiy6c0qZ5iFH41qOeD7_J-iYJEBGrIuidzunsuf3HR7aoZaQG_iQrIqdZ3iSsc5PYoKgw",
-        fallbackImageUrl = "https://lh3.googleusercontent.com/aida/ALJJyrB7ZOet8WsvoaoVc8TBWkVyAn-nKNC2F_XsNIx11pdTvKOwDfnGwe2oyv-y6Fiq-TA-9yaPQHg0cBvj632WwCYJottDg3wTECzYxZcXFC6KMZBvjP_z3xX75o3QR965Du-3A5h4bzUMpcVKAgDvw8ENtbY5KryrQQr4XjmqJhnEt_bDY23Rb12l_yBxgt9cxeeibRDmV361MbR3O_Y_8ngR6tkW5oMI-1o8zb6zgXACmvn_aD4j7Eb9koLJhuERFEyXkXbkjg",
+        imageUrl = "https://lh3.googleusercontent.com/aida/ALJJyrAz3_R7JC9-RyMAI4ueoUFNfR-z1XFhMxyU7HXlcgCdRjKH8iHx2tYsI0wKqsQYIrq9VV81IZ_eI-BzS1r3gQ4hvsfRcnhkOabUwifmVzSpnT0BXP_9iZtSUTzjpFKLcqZWFdLLS5KyOQhsq3PSqLHHewL2vXjEd8_Sl8ePzKMszORp-oZnlEexwtjU0xZkW1VmNlxDKoWdgG9U2gSW6wNkIoYC3hNOgP0DAeMJgyGzullno5D53XoSVSBefsj4KRA86XdnqA",
+        fallbackImageUrl = "https://lh3.googleusercontent.com/aida/ALJJyrC5KL-k088NGAEB81k2cR4rQW3RuHBFLlDMsNyr-NQO5YzTcln9QnHQk_KAHvIv8IBIw2cQuQxoUBe_lIMF0_vkgeheHZtgku9PkGNvEYQ4fK1JMiytgOrkm2YBSVtToAuG2-7bbWv0otXiWUG4vac6l1abzD4bpSGjQGbE-CyVTr8a8zqODZEVzbJAQGyZkzQq4yiy6c0qZ5iFH41qOeD7_J-iYJEBGrIuidzunsuf3HR7aoZaQG_iQrIqdZ3iSsc5PYoKgw",
         customFileName = "custom_room_portrait.jpg",
-        windowSnowBox = NormRect(0.24f, 0.105f, 0.525f, 0.45f),
-        hearthGlowBox = NormRect(0.88f, 0.53f, 0.22f, 0.22f),
-        hearthEmbersBox = NormRect(0.91f, 0.54f, 0.09f, 0.16f),
+        windowSnowBox = NormRect(0.165f, 0.105f, 0.665f, 0.415f),
+        hearthGlowBox = NormRect(0.88f, 0.53f, 0.20f, 0.20f),
+        hearthEmbersBox = NormRect(0.92f, 0.54f, 0.08f, 0.15f),
         candleHalos = listOf(
-            CandlePoint(0.858f, 0.298f, 0),
-            CandlePoint(0.908f, 0.298f, 450),
-            CandlePoint(0.712f, 0.552f, 800)
+            CandlePoint(0.762f, 0.552f, 0),
+            CandlePoint(0.810f, 0.576f, 400),
+            CandlePoint(0.958f, 0.318f, 750)
         ),
         candleSizeDp = 22f to 28f,
         bulbSizeDp = 9f,
-        snowCount = 32,
+        snowCount = 34,
         emberCount = 8,
-        mosyaHotspotBox = NormRect(0.52f, 0.61f, 0.32f, 0.25f),
-        mosyaPurrPoint = NormPoint(0.68f, 0.58f),
+        mosyaHotspotBox = NormRect(0.50f, 0.62f, 0.38f, 0.27f),
+        mosyaPurrPoint = NormPoint(0.70f, 0.59f),
         bulbGroups = mapOf(
             BulbGroupName.TREE_TOP to listOf(
-                NormPoint(0.035f, 0.14f), NormPoint(0.065f, 0.18f), NormPoint(0.025f, 0.22f),
-                NormPoint(0.090f, 0.25f), NormPoint(0.050f, 0.29f), NormPoint(0.115f, 0.32f)
+                NormPoint(0.015f, 0.20f), NormPoint(0.055f, 0.23f), NormPoint(0.025f, 0.27f),
+                NormPoint(0.085f, 0.30f), NormPoint(0.045f, 0.34f), NormPoint(0.105f, 0.36f)
             ),
             BulbGroupName.TREE_MID to listOf(
-                NormPoint(0.030f, 0.37f), NormPoint(0.095f, 0.39f), NormPoint(0.160f, 0.41f),
-                NormPoint(0.025f, 0.46f), NormPoint(0.100f, 0.48f), NormPoint(0.185f, 0.50f),
-                NormPoint(0.250f, 0.52f)
+                NormPoint(0.020f, 0.40f), NormPoint(0.085f, 0.42f), NormPoint(0.150f, 0.44f),
+                NormPoint(0.030f, 0.48f), NormPoint(0.105f, 0.50f), NormPoint(0.185f, 0.52f),
+                NormPoint(0.060f, 0.54f)
             ),
             BulbGroupName.TREE_BASE to listOf(
-                NormPoint(0.030f, 0.56f), NormPoint(0.120f, 0.59f), NormPoint(0.210f, 0.61f),
-                NormPoint(0.290f, 0.63f), NormPoint(0.040f, 0.67f), NormPoint(0.140f, 0.69f),
-                NormPoint(0.240f, 0.70f)
+                NormPoint(0.025f, 0.58f), NormPoint(0.115f, 0.60f), NormPoint(0.205f, 0.62f),
+                NormPoint(0.040f, 0.66f), NormPoint(0.145f, 0.68f), NormPoint(0.245f, 0.69f),
+                NormPoint(0.080f, 0.72f)
             ),
             BulbGroupName.WINDOW_SWAG to listOf(
-                NormPoint(0.180f, 0.045f), NormPoint(0.250f, 0.065f), NormPoint(0.330f, 0.082f),
-                NormPoint(0.410f, 0.088f), NormPoint(0.490f, 0.072f), NormPoint(0.560f, 0.052f),
-                NormPoint(0.640f, 0.075f), NormPoint(0.720f, 0.092f), NormPoint(0.790f, 0.082f),
-                NormPoint(0.840f, 0.052f)
+                NormPoint(0.140f, 0.052f), NormPoint(0.220f, 0.072f), NormPoint(0.310f, 0.086f),
+                NormPoint(0.410f, 0.062f), NormPoint(0.500f, 0.044f), NormPoint(0.590f, 0.064f),
+                NormPoint(0.690f, 0.086f), NormPoint(0.790f, 0.072f), NormPoint(0.880f, 0.052f)
             ),
             BulbGroupName.WINDOW_SIDES to listOf(
-                NormPoint(0.190f, 0.13f), NormPoint(0.185f, 0.21f), NormPoint(0.180f, 0.29f),
-                NormPoint(0.180f, 0.37f), NormPoint(0.790f, 0.13f), NormPoint(0.795f, 0.21f),
-                NormPoint(0.795f, 0.29f), NormPoint(0.795f, 0.37f)
+                NormPoint(0.135f, 0.13f), NormPoint(0.135f, 0.21f), NormPoint(0.135f, 0.29f),
+                NormPoint(0.135f, 0.37f), NormPoint(0.855f, 0.13f), NormPoint(0.855f, 0.21f),
+                NormPoint(0.855f, 0.29f), NormPoint(0.855f, 0.37f)
             ),
             BulbGroupName.MANTEL to listOf(
-                NormPoint(0.800f, 0.36f), NormPoint(0.860f, 0.35f),
-                NormPoint(0.920f, 0.34f), NormPoint(0.970f, 0.33f)
+                NormPoint(0.880f, 0.16f), NormPoint(0.915f, 0.23f),
+                NormPoint(0.950f, 0.30f), NormPoint(0.980f, 0.35f)
             )
         )
     )
@@ -133,54 +132,50 @@ object ScenePresets {
         imageUrl = "https://lh3.googleusercontent.com/aida/ALJJyrCZQ-mFJYqTu8J-T6wNvNVKWXuZTQe66sW-gPnr3WOK3vqHewEhyBPfwXERCVI4yC3h7G1-gxFi7BhpWWswQofVjwUwgieq5ILrLGsqDy_PExHRrenTpNOk12rMbZ52hLkmt6GT1gfUXQXU4LonjZZ5Ya5pXI2_M6oAIO3-WiKzVmS-XcROhZWPFcx9RPX2PifLohnk8HLIHlW9X6mCRNejTmjqcvDracuNxRaKHxcqhePD8eK9o5j6NwOW0qFi",
         fallbackImageUrl = "https://lh3.googleusercontent.com/aida/ALJJyrDwvEkDeS8hbrlKDoUb0i-PW3zBHR00Jp1otK_L87QIMK1BgUEMMCIywOzqXhwwvB_tIKpzuBTumy6nH-He-5xZfxk3bAOIRUJoJqIjD1_W7ukCHyK1IhPjnJv910KKt-9ZTttUVVUdxB-sTKSS2vOYvmkBY8g7_1DLg_VHB1JE9M10qiklpoF0pxt16lCk5VLbzFiw0Ihx5Rw46o9a5V7QG_dDbpcRji93cyTT1L2zXAMbOwg-qKwcM-O0H678",
         customFileName = "custom_room_landscape.jpg",
-        windowSnowBox = NormRect(0.305f, 0.12f, 0.375f, 0.48f),
-        hearthGlowBox = NormRect(0.74f, 0.53f, 0.24f, 0.34f),
-        hearthEmbersBox = NormRect(0.81f, 0.56f, 0.14f, 0.22f),
+        windowSnowBox = NormRect(0.26f, 0.105f, 0.45f, 0.50f),
+        hearthGlowBox = NormRect(0.84f, 0.53f, 0.20f, 0.34f),
+        hearthEmbersBox = NormRect(0.90f, 0.58f, 0.09f, 0.22f),
         candleHalos = listOf(
-            CandlePoint(0.781f, 0.282f, 0),
-            CandlePoint(0.807f, 0.295f, 400),
-            CandlePoint(0.923f, 0.268f, 900),
-            CandlePoint(0.951f, 0.230f, 200),
-            CandlePoint(0.565f, 0.615f, 700)
+            CandlePoint(0.585f, 0.618f, 0),
+            CandlePoint(0.615f, 0.638f, 400),
+            CandlePoint(0.858f, 0.276f, 750),
+            CandlePoint(0.892f, 0.284f, 300)
         ),
         candleSizeDp = 26f to 32f,
         bulbSizeDp = 10f,
         snowCount = 36,
         emberCount = 10,
-        mosyaHotspotBox = NormRect(0.61f, 0.55f, 0.17f, 0.32f),
-        mosyaPurrPoint = NormPoint(0.695f, 0.52f),
+        mosyaHotspotBox = NormRect(0.63f, 0.55f, 0.20f, 0.39f),
+        mosyaPurrPoint = NormPoint(0.73f, 0.52f),
         bulbGroups = mapOf(
             BulbGroupName.TREE_TOP to listOf(
-                NormPoint(0.115f, 0.16f), NormPoint(0.135f, 0.20f), NormPoint(0.100f, 0.23f),
-                NormPoint(0.155f, 0.25f), NormPoint(0.125f, 0.29f), NormPoint(0.085f, 0.31f),
-                NormPoint(0.165f, 0.32f)
+                NormPoint(0.035f, 0.13f), NormPoint(0.075f, 0.17f), NormPoint(0.115f, 0.22f),
+                NormPoint(0.050f, 0.26f), NormPoint(0.135f, 0.29f), NormPoint(0.085f, 0.33f)
             ),
             BulbGroupName.TREE_MID to listOf(
-                NormPoint(0.070f, 0.38f), NormPoint(0.110f, 0.40f), NormPoint(0.150f, 0.41f),
-                NormPoint(0.185f, 0.43f), NormPoint(0.055f, 0.48f), NormPoint(0.095f, 0.50f),
-                NormPoint(0.140f, 0.51f), NormPoint(0.195f, 0.52f), NormPoint(0.220f, 0.54f)
+                NormPoint(0.030f, 0.38f), NormPoint(0.095f, 0.40f), NormPoint(0.165f, 0.42f),
+                NormPoint(0.045f, 0.47f), NormPoint(0.115f, 0.49f), NormPoint(0.185f, 0.51f),
+                NormPoint(0.060f, 0.55f)
             ),
             BulbGroupName.TREE_BASE to listOf(
-                NormPoint(0.040f, 0.58f), NormPoint(0.085f, 0.61f), NormPoint(0.135f, 0.62f),
-                NormPoint(0.180f, 0.64f), NormPoint(0.230f, 0.65f), NormPoint(0.035f, 0.69f),
-                NormPoint(0.090f, 0.71f), NormPoint(0.150f, 0.72f), NormPoint(0.210f, 0.73f),
-                NormPoint(0.265f, 0.73f)
+                NormPoint(0.035f, 0.60f), NormPoint(0.115f, 0.62f), NormPoint(0.205f, 0.64f),
+                NormPoint(0.055f, 0.68f), NormPoint(0.145f, 0.70f), NormPoint(0.235f, 0.71f),
+                NormPoint(0.090f, 0.74f)
             ),
             BulbGroupName.WINDOW_SWAG to listOf(
-                NormPoint(0.285f, 0.045f), NormPoint(0.320f, 0.080f), NormPoint(0.365f, 0.105f),
-                NormPoint(0.415f, 0.112f), NormPoint(0.465f, 0.095f), NormPoint(0.515f, 0.065f),
-                NormPoint(0.565f, 0.092f), NormPoint(0.615f, 0.115f), NormPoint(0.665f, 0.102f),
-                NormPoint(0.705f, 0.060f)
+                NormPoint(0.240f, 0.050f), NormPoint(0.300f, 0.082f), NormPoint(0.370f, 0.102f),
+                NormPoint(0.440f, 0.088f), NormPoint(0.510f, 0.062f), NormPoint(0.580f, 0.092f),
+                NormPoint(0.650f, 0.106f), NormPoint(0.710f, 0.082f), NormPoint(0.760f, 0.060f)
             ),
             BulbGroupName.WINDOW_SIDES to listOf(
-                NormPoint(0.282f, 0.16f), NormPoint(0.280f, 0.24f), NormPoint(0.279f, 0.32f),
-                NormPoint(0.278f, 0.40f), NormPoint(0.277f, 0.48f), NormPoint(0.698f, 0.16f),
-                NormPoint(0.700f, 0.24f), NormPoint(0.702f, 0.32f), NormPoint(0.704f, 0.40f),
-                NormPoint(0.706f, 0.48f)
+                NormPoint(0.228f, 0.13f), NormPoint(0.228f, 0.22f), NormPoint(0.228f, 0.31f),
+                NormPoint(0.228f, 0.40f), NormPoint(0.228f, 0.49f), NormPoint(0.746f, 0.13f),
+                NormPoint(0.746f, 0.22f), NormPoint(0.746f, 0.31f), NormPoint(0.746f, 0.40f),
+                NormPoint(0.746f, 0.49f)
             ),
             BulbGroupName.MANTEL to listOf(
-                NormPoint(0.745f, 0.345f), NormPoint(0.785f, 0.330f), NormPoint(0.830f, 0.315f),
-                NormPoint(0.875f, 0.298f), NormPoint(0.920f, 0.280f), NormPoint(0.965f, 0.265f)
+                NormPoint(0.795f, 0.310f), NormPoint(0.840f, 0.325f), NormPoint(0.890f, 0.338f),
+                NormPoint(0.945f, 0.325f), NormPoint(0.985f, 0.310f)
             )
         )
     )
