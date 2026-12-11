@@ -60,6 +60,8 @@ data class CandlePoint(
 data class SceneLayoutConfig(
     val drawableName: String,
     val imageUrl: String,
+    val fallbackImageUrl: String,
+    val customFileName: String,
     val windowSnowBox: NormRect,
     val hearthGlowBox: NormRect,
     val hearthEmbersBox: NormRect,
@@ -76,7 +78,9 @@ data class SceneLayoutConfig(
 object ScenePresets {
     val PortraitConfig = SceneLayoutConfig(
         drawableName = "christmas_room_mosya_mobile",
-        imageUrl = "https://lh3.googleusercontent.com/aida/ALJJyrB7ZOet8WsvoaoVc8TBWkVyAn-nKNC2F_XsNIx11pdTvKOwDfnGwe2oyv-y6Fiq-TA-9yaPQHg0cBvj632WwCYJottDg3wTECzYxZcXFC6KMZBvjP_z3xX75o3QR965Du-3A5h4bzUMpcVKAgDvw8ENtbY5KryrQQr4XjmqJhnEt_bDY23Rb12l_yBxgt9cxeeibRDmV361MbR3O_Y_8ngR6tkW5oMI-1o8zb6zgXACmvn_aD4j7Eb9koLJhuERFEyXkXbkjg",
+        imageUrl = "https://lh3.googleusercontent.com/aida/ALJJyrC5KL-k088NGAEB81k2cR4rQW3RuHBFLlDMsNyr-NQO5YzTcln9QnHQk_KAHvIv8IBIw2cQuQxoUBe_lIMF0_vkgeheHZtgku9PkGNvEYQ4fK1JMiytgOrkm2YBSVtToAuG2-7bbWv0otXiWUG4vac6l1abzD4bpSGjQGbE-CyVTr8a8zqODZEVzbJAQGyZkzQq4yiy6c0qZ5iFH41qOeD7_J-iYJEBGrIuidzunsuf3HR7aoZaQG_iQrIqdZ3iSsc5PYoKgw",
+        fallbackImageUrl = "https://lh3.googleusercontent.com/aida/ALJJyrB7ZOet8WsvoaoVc8TBWkVyAn-nKNC2F_XsNIx11pdTvKOwDfnGwe2oyv-y6Fiq-TA-9yaPQHg0cBvj632WwCYJottDg3wTECzYxZcXFC6KMZBvjP_z3xX75o3QR965Du-3A5h4bzUMpcVKAgDvw8ENtbY5KryrQQr4XjmqJhnEt_bDY23Rb12l_yBxgt9cxeeibRDmV361MbR3O_Y_8ngR6tkW5oMI-1o8zb6zgXACmvn_aD4j7Eb9koLJhuERFEyXkXbkjg",
+        customFileName = "custom_room_portrait.jpg",
         windowSnowBox = NormRect(0.24f, 0.105f, 0.525f, 0.45f),
         hearthGlowBox = NormRect(0.88f, 0.53f, 0.22f, 0.22f),
         hearthEmbersBox = NormRect(0.91f, 0.54f, 0.09f, 0.16f),
@@ -126,7 +130,9 @@ object ScenePresets {
 
     val LandscapeConfig = SceneLayoutConfig(
         drawableName = "christmas_room_mosya",
-        imageUrl = "https://lh3.googleusercontent.com/aida/ALJJyrDwvEkDeS8hbrlKDoUb0i-PW3zBHR00Jp1otK_L87QIMK1BgUEMMCIywOzqXhwwvB_tIKpzuBTumy6nH-He-5xZfxk3bAOIRUJoJqIjD1_W7ukCHyK1IhPjnJv910KKt-9ZTttUVVUdxB-sTKSS2vOYvmkBY8g7_1DLg_VHB1JE9M10qiklpoF0pxt16lCk5VLbzFiw0Ihx5Rw46o9a5V7QG_dDbpcRji93cyTT1L2zXAMbOwg-qKwcM-O0H678",
+        imageUrl = "https://lh3.googleusercontent.com/aida/ALJJyrCZQ-mFJYqTu8J-T6wNvNVKWXuZTQe66sW-gPnr3WOK3vqHewEhyBPfwXERCVI4yC3h7G1-gxFi7BhpWWswQofVjwUwgieq5ILrLGsqDy_PExHRrenTpNOk12rMbZ52hLkmt6GT1gfUXQXU4LonjZZ5Ya5pXI2_M6oAIO3-WiKzVmS-XcROhZWPFcx9RPX2PifLohnk8HLIHlW9X6mCRNejTmjqcvDracuNxRaKHxcqhePD8eK9o5j6NwOW0qFi",
+        fallbackImageUrl = "https://lh3.googleusercontent.com/aida/ALJJyrDwvEkDeS8hbrlKDoUb0i-PW3zBHR00Jp1otK_L87QIMK1BgUEMMCIywOzqXhwwvB_tIKpzuBTumy6nH-He-5xZfxk3bAOIRUJoJqIjD1_W7ukCHyK1IhPjnJv910KKt-9ZTttUVVUdxB-sTKSS2vOYvmkBY8g7_1DLg_VHB1JE9M10qiklpoF0pxt16lCk5VLbzFiw0Ihx5Rw46o9a5V7QG_dDbpcRji93cyTT1L2zXAMbOwg-qKwcM-O0H678",
+        customFileName = "custom_room_landscape.jpg",
         windowSnowBox = NormRect(0.305f, 0.12f, 0.375f, 0.48f),
         hearthGlowBox = NormRect(0.74f, 0.53f, 0.24f, 0.34f),
         hearthEmbersBox = NormRect(0.81f, 0.56f, 0.14f, 0.22f),

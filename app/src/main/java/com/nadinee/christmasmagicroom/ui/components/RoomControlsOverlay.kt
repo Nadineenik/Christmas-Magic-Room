@@ -86,6 +86,7 @@ fun RoomControlsOverlay(
     onCycleMusicMode: () -> Unit,
     onPrevTrack: () -> Unit,
     onNextTrack: () -> Unit,
+    onPickPhoto: () -> Unit,
     onPetMosya: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -164,7 +165,8 @@ fun RoomControlsOverlay(
                 lightingMode = lightingMode,
                 isAwakening = isAwakening,
                 onToggleLighting = onToggleLighting,
-                onReplayAwakening = onReplayAwakening
+                onReplayAwakening = onReplayAwakening,
+                onPickPhoto = onPickPhoto
             )
 
             // Bottom Floating Dock
@@ -190,7 +192,8 @@ private fun TopRoomHeader(
     lightingMode: LightingMode,
     isAwakening: Boolean,
     onToggleLighting: () -> Unit,
-    onReplayAwakening: () -> Unit
+    onReplayAwakening: () -> Unit,
+    onPickPhoto: () -> Unit
 ) {
     val isFestive = lightingMode == LightingMode.FESTIVE
 
@@ -248,6 +251,32 @@ private fun TopRoomHeader(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
+            Surface(
+                shape = CircleShape,
+                color = DarkSurfaceContainer.copy(alpha = 0.82f),
+                border = BorderStroke(1.dp, DarkOutlineVariant),
+                shadowElevation = 6.dp,
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .clickable(onClick = onPickPhoto)
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp)
+                ) {
+                    PhotoVectorIcon(modifier = Modifier.size(16.dp), tint = GoldBright)
+                    if (isLandscape) {
+                        Text(
+                            text = "Фото фона",
+                            color = DarkOnSurface,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+                }
+            }
+
             Surface(
                 shape = CircleShape,
                 color = DarkSurfaceContainer.copy(alpha = 0.82f),
@@ -728,5 +757,32 @@ private fun TwilightVectorIcon(modifier: Modifier = Modifier, tint: Color) {
             strokeWidth = 2.6f,
             cap = StrokeCap.Round
         )
+    }
+}
+
+@Composable
+private fun PhotoVectorIcon(modifier: Modifier = Modifier, tint: Color) {
+    Canvas(modifier = modifier) {
+        drawRoundRect(
+            color = tint,
+            topLeft = Offset(size.width * 0.14f, size.height * 0.18f),
+            size = Size(size.width * 0.72f, size.height * 0.64f),
+            cornerRadius = CornerRadius(4f, 4f),
+            style = Stroke(width = 2.4f)
+        )
+        drawCircle(
+            color = tint,
+            radius = size.minDimension * 0.08f,
+            center = Offset(size.width * 0.34f, size.height * 0.38f)
+        )
+        val mountains = Path().apply {
+            moveTo(size.width * 0.20f, size.height * 0.74f)
+            lineTo(size.width * 0.44f, size.height * 0.50f)
+            lineTo(size.width * 0.58f, size.height * 0.64f)
+            lineTo(size.width * 0.72f, size.height * 0.46f)
+            lineTo(size.width * 0.82f, size.height * 0.74f)
+            close()
+        }
+        drawPath(mountains, color = tint)
     }
 }

@@ -165,13 +165,14 @@ class ChristmasMusicEngine {
         writePcmBuffer(sampleRate, pcm)
     }
 
-    private fun writePcmBuffer(sampleRate: Int, pcm: ShortArray) {
+    private suspend fun writePcmBuffer(sampleRate: Int, pcm: ShortArray) {
         val minBuf = AudioTrack.getMinBufferSize(
             sampleRate,
             AudioFormat.CHANNEL_OUT_MONO,
             AudioFormat.ENCODING_PCM_16BIT
         )
-        val bufferBytes = maxOf(minBuf, pcm.size * 2)
+        val safeMinBuf = if (minBuf > 0) minBuf else 4096
+        val bufferBytes = maxOf(safeMinBuf, pcm.size * 2)
         val track = AudioTrack.Builder()
             .setAudioAttributes(
                 AudioAttributes.Builder()
@@ -194,9 +195,7 @@ class ChristmasMusicEngine {
             track.write(pcm, 0, pcm.size)
             track.play()
             val playMs = (pcm.size * 1000L) / sampleRate
-            Thread.sleep(playMs)
-        } catch (_: Throwable) {
-            // Safe ignore if interrupted
+            delay(playMs)
         } finally {
             runCatching { track.stop() }
             runCatching { track.release() }

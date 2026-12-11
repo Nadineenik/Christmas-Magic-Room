@@ -131,6 +131,7 @@ fun SceneEffectsLayer(
         Canvas(modifier = Modifier.fillMaxSize()) {
             val w = size.width
             val h = size.height
+            if (w <= 1f || h <= 1f) return@Canvas
 
             // 1. Initial dark room scrim that gradually clears as room illuminates
             if (darknessAlpha > 0.01f) {
@@ -167,7 +168,7 @@ fun SceneEffectsLayer(
             // 3. Fireplace hearth glow & rising embers
             val hx = (config.hearthGlowBox.left + config.hearthGlowBox.width * 0.5f) * w
             val hy = (config.hearthGlowBox.top + config.hearthGlowBox.height * 0.5f) * h
-            val hRadius = maxOf(config.hearthGlowBox.width * w, config.hearthGlowBox.height * h) * 0.65f
+            val hRadius = (maxOf(config.hearthGlowBox.width * w, config.hearthGlowBox.height * h) * 0.65f).coerceAtLeast(1f)
             val hearthPulse = 0.72f + 0.25f * sin(flickerTick)
             drawCircle(
                 brush = Brush.radialGradient(
@@ -206,7 +207,7 @@ fun SceneEffectsLayer(
                     val sway = 0.85f + 0.15f * sin(flickerTick * 1.3f + idx * 1.4f)
                     val cx = halo.x * w
                     val cy = halo.y * h
-                    val r = (config.candleSizeDp.second * 0.75f).dp.toPx() * sway
+                    val r = ((config.candleSizeDp.second * 0.75f).dp.toPx() * sway).coerceAtLeast(1f)
                     drawCircle(
                         brush = Brush.radialGradient(
                             colors = listOf(
@@ -233,7 +234,7 @@ fun SceneEffectsLayer(
                             Color.Transparent
                         ),
                         center = Offset(w * 0.25f, h * 0.45f),
-                        radius = w * 0.6f
+                        radius = (w * 0.6f).coerceAtLeast(1f)
                     ),
                     blendMode = BlendMode.Screen
                 )
@@ -268,7 +269,7 @@ fun SceneEffectsLayer(
                         val bulbColor = if (isRuby) RubyBulb else GoldBright
                         val twinkle = if (!isPlaying) 0.85f + 0.15f * sin(flickerTick + idx * 0.7f) else 1f
                         val center = Offset(point.x * w, point.y * h)
-                        val haloRadius = bulbBaseRadius * 2.4f * intensityScale * twinkle
+                        val haloRadius = (bulbBaseRadius * 2.4f * intensityScale * twinkle).coerceAtLeast(1f)
 
                         drawCircle(
                             brush = Brush.radialGradient(
@@ -297,7 +298,7 @@ fun SceneEffectsLayer(
                         Color(0xFF100A08).copy(alpha = vignetteAlpha)
                     ),
                     center = Offset(w * 0.5f, h * 0.5f),
-                    radius = maxOf(w, h) * 0.75f
+                    radius = (maxOf(w, h) * 0.75f).coerceAtLeast(1f)
                 )
             )
         }
